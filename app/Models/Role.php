@@ -9,6 +9,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
+/**
+ * @property-read int $id
+ * @property string $name
+ * @property string $guard_name
+ */
 class Role extends Model
 {
     /** @var list<string> */

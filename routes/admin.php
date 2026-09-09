@@ -7,8 +7,10 @@ use App\Http\Controllers\Admin\Auth\AuthenticatedAccountController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\Auth\LogoutController;
 use App\Http\Controllers\Admin\Auth\RefreshTokenController;
+use App\Http\Controllers\Admin\Roles\DeleteRoleController;
 use App\Http\Controllers\Admin\Roles\IndexRoleController;
 use App\Http\Controllers\Admin\Roles\StoreRoleController;
+use App\Http\Controllers\Admin\Roles\UpdateRoleController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')
@@ -40,6 +42,14 @@ Route::prefix('admin')
                     Route::post('/', StoreRoleController::class)
                         ->middleware('can:'.PermissionEnum::CREATE_ROLES->value)
                         ->name('store');
+
+                    Route::patch('/{role}', UpdateRoleController::class)
+                        ->middleware('can:'.PermissionEnum::UPDATE_ROLES->value)
+                        ->name('update');
+
+                    Route::delete('/{role}', DeleteRoleController::class)
+                        ->middleware('can:'.PermissionEnum::DELETE_ROLES->value)
+                        ->name('destroy');
                 });
         });
     });

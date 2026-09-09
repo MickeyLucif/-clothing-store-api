@@ -30,6 +30,20 @@ class RoleService
         return $role;
     }
 
+    public function update(Role $role, string $name, Guard $guard): Role
+    {
+        $role->name = $name;
+        $role->guard_name = $guard->value;
+        $role->save();
+
+        return $role;
+    }
+
+    public function delete(Role $role): void
+    {
+        $role->delete();
+    }
+
     public function findOrCreate(string $name, Guard $guard): Role
     {
         return Role::findOrCreate($name, $guard->value);
