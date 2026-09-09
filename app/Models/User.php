@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Enum\Guard;
 use App\Models\Concerns\HasRolesAndPermissions;
+use App\Notifications\Customer\Auth\VerifyEmailNotification;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -65,4 +66,8 @@ class User extends Authenticatable implements JWTSubject, MustVerifyEmail
         return Guard::API;
     }
 
+    public function sendEmailVerificationNotification(): void
+    {
+        $this->notify(new VerifyEmailNotification());
+    }
 }
