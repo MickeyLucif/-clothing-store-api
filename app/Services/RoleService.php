@@ -52,6 +52,18 @@ class RoleService
     /**
      * @throws NoPermissionsAvailableException
      */
+    public function findOrCreateWithAllAvailablePermissions(string $name, Guard $guard): Role
+    {
+        $role = $this->findOrCreate($name, $guard);
+        if ($role->wasRecentlyCreated) {
+            $this->syncAllAvailablePermissions($role);
+        }
+        return $role;
+    }
+
+    /**
+     * @throws NoPermissionsAvailableException
+     */
     public function syncAllAvailablePermissions(Role $role): void
     {
         $permissions = Permission::allForGuard($role->guard_name);
