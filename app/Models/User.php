@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Enum\Guard;
 use App\Models\Concerns\HasRolesAndPermissions;
 use App\Notifications\Customer\Auth\VerifyEmailNotification;
+use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;

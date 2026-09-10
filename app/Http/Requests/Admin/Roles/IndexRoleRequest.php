@@ -6,6 +6,7 @@ namespace App\Http\Requests\Admin\Roles;
 
 use App\Enum\Guard;
 use App\Http\Requests\BaseFormRequest;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Validation\Rule;
 
 class IndexRoleRequest extends BaseFormRequest

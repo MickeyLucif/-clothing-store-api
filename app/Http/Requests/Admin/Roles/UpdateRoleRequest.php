@@ -7,6 +7,7 @@ namespace App\Http\Requests\Admin\Roles;
 use App\DTO\Admin\Roles\UpdateRoleDataDto;
 use App\Enum\Guard;
 use App\Http\Requests\BaseFormRequest;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Validation\Rule;
 
