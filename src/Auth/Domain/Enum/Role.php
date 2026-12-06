@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Enum;
+namespace Clothing\Auth\Domain\Enum;
 
 enum Role: string
 {
