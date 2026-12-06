@@ -2,29 +2,30 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Resources\Customer;
+namespace Clothing\Auth\Infrastructure\Resource\Customer;
 
-use App\Models\User;
+use Clothing\Auth\Domain\Entity\User;
 
 final class UserResource
 {
-    /** @param list<string> $roles */
+    /** @param array<int, string> $roles */
     public function __construct(
         public readonly int $id,
         public readonly string $name,
         public readonly string $email,
         public readonly bool $emailVerified,
         public readonly array $roles,
-    ) {}
+    ) {
+    }
 
     public static function make(User $user): self
     {
         return new self(
-            id: $user->id,
-            name: $user->name,
-            email: $user->email,
-            emailVerified: $user->hasVerifiedEmail(),
-            roles: $user->roles->pluck('name')->all(),
+            id: (int) $user->id(),
+            name: $user->name(),
+            email: $user->email(),
+            emailVerified: $user->isEmailVerified(),
+            roles: $user->roles(),
         );
     }
 }

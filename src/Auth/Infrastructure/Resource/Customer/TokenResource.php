@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Resources;
+namespace Clothing\Auth\Infrastructure\Resource\Customer;
+
+use Clothing\Auth\Application\Port\IssuedToken;
 
 final class TokenResource
 {
@@ -10,14 +12,15 @@ final class TokenResource
         public readonly string $accessToken,
         public readonly string $tokenType,
         public readonly int $expiresIn,
-    ) {}
+    ) {
+    }
 
-    public static function make(string $token): self
+    public static function make(IssuedToken $token): self
     {
         return new self(
-            accessToken: $token,
+            accessToken: $token->accessToken,
             tokenType: 'bearer',
-            expiresIn: (int) config('jwt.ttl', 60) * 60,
+            expiresIn: $token->expiresIn,
         );
     }
 }
