@@ -2,27 +2,28 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Resources\Admin;
+namespace Clothing\Auth\Infrastructure\Resource\Admin;
 
-use App\Models\Admin;
+use Clothing\Auth\Domain\Entity\Admin;
 
 final class AdminResource
 {
-    /** @param list<string> $roles */
+    /** @param array<int, string> $roles */
     public function __construct(
         public readonly int $id,
         public readonly string $name,
         public readonly string $email,
         public readonly array $roles,
-    ) {}
+    ) {
+    }
 
     public static function make(Admin $admin): self
     {
         return new self(
-            id: $admin->id,
-            name: $admin->name,
-            email: $admin->email,
-            roles: $admin->roles->pluck('name')->all(),
+            id: (int) $admin->id(),
+            name: $admin->name(),
+            email: $admin->email(),
+            roles: $admin->roles(),
         );
     }
 }
