@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Console\Commands;
+namespace Clothing\Auth\Infrastructure\Console\Commands;
 
-use App\Actions\Admin\Admins\CreateAdminAction;
-use App\DTO\Admin\Admins\CreateAdminDataDto;
-use App\Exceptions\Authorization\NoPermissionsAvailableException;
+use Clothing\Auth\Application\Action\Admin\Auth\CreateAdminAction;
+use Clothing\Auth\Application\Input\Admin\Admins\CreateAdminDataDto;
+use Clothing\Auth\Domain\Exception\Permission\NoPermissionsAvailableException;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
 use Throwable;
@@ -41,25 +41,27 @@ class CreateAdminCommand extends Command
         );
         password(
             label: 'Confirm password',
-            validate: fn (string $confirmation): ?string => Validator::make(
+            validate: fn (string $confirmation): string => Validator::make(
                 ['password' => $password, 'password_confirmation' => $confirmation],
                 ['password' => ['confirmed'], 'password_confirmation' => ['required', 'string']],
             )->errors()->first('password'),
         );
 
         try {
-            $admin = $createAdmin(CreateAdminDataDto::from([
+            $context = CreateAdminDataDto::from([
                 'name' => $name,
                 'email' => $email,
                 'password' => $password,
-            ]));
+            ]);
+
+            $admin = $createAdmin($context);
         } catch (NoPermissionsAvailableException $exception) {
             error($exception->errorMessage);
 
             return self::FAILURE;
         }
 
-        info("Administrator {$admin->email} created successfully.");
+        info("Administrator {$admin->email()} created successfully.");
 
         return self::SUCCESS;
     }
