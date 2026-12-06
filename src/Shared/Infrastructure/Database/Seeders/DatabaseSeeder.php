@@ -1,6 +1,6 @@
 <?php
 
-namespace Database\Seeders;
+namespace Clothing\Shared\Infrastructure\Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            PermissionSeeder::class,
+
         ]);
     }
 }
