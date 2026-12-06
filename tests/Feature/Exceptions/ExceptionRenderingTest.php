@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Exceptions;
 
-use App\Constants\Auth\AuthErrorCode;
-use App\Constants\Http\HttpErrorCode;
-use App\Models\Admin;
+use Clothing\Auth\Domain\Entity\Admin;
+use Clothing\Auth\Domain\Exception\Auth\AuthErrorCode;
+use Clothing\Auth\Domain\Exception\Auth\Constants\Http\HttpErrorCode;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -67,7 +67,7 @@ class ExceptionRenderingTest extends TestCase
 
     public function test_a_malformed_token_returns_the_same_envelope(): void
     {
-        $this->withToken('not-a-jwt')
+        $this->withToken('not-a-valid-token')
             ->getJson(route('admin.auth.admin'))
             ->assertUnauthorized()
             ->assertJsonPath('code', 401)
@@ -77,7 +77,7 @@ class ExceptionRenderingTest extends TestCase
     public function test_an_expired_token_returns_the_same_envelope(): void
     {
         $token = $this->adminToken();
-        $this->travel(200)->minutes();
+        $this->travel((int) config('passport.personal_access_token_ttl') + 1)->minutes();
 
         $this->withToken($token)
             ->getJson(route('admin.auth.admin'))

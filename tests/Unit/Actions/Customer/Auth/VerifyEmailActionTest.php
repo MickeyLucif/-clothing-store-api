@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Actions\Customer\Auth;
 
-use App\Actions\Customer\Auth\VerifyEmailAction;
-use App\Exceptions\Auth\EmailVerificationFailedException;
-use App\Models\User;
 use App\Services\Customer\UserService;
+use Clothing\Auth\Application\Action\Customer\Auth\VerifyEmailAction;
+use Clothing\Auth\Domain\Entity\User;
+use Clothing\Auth\Domain\Exception\Auth\EmailVerificationFailedException;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Support\Facades\Event;
 use Mockery;
