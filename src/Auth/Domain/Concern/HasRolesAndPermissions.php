@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Models\Concerns;
+namespace Clothing\Auth\Domain\Concern;
 
-use App\Enum\Guard;
-use App\Models\Permission;
-use App\Models\Role;
+use Clothing\Auth\Domain\Enum\Guard;
+use Clothing\Auth\Infrastructure\Persistense\Model\EloquentPermission;
+use Clothing\Auth\Infrastructure\Persistense\Model\EloquentRole;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use InvalidArgumentException;
 
@@ -14,10 +14,11 @@ trait HasRolesAndPermissions
 {
     abstract public function authorizationGuard(): Guard;
 
+    /** @return MorphToMany<EloquentRole, $this> */
     public function roles(): MorphToMany
     {
         return $this->morphToMany(
-            Role::class,
+            EloquentRole::class,
             'model',
             'model_has_roles',
             'model_id',
@@ -25,10 +26,11 @@ trait HasRolesAndPermissions
         );
     }
 
+    /** @return MorphToMany<EloquentPermission, $this> */
     public function permissions(): MorphToMany
     {
         return $this->morphToMany(
-            Permission::class,
+            EloquentPermission::class,
             'model',
             'model_has_permissions',
             'model_id',
@@ -36,7 +38,7 @@ trait HasRolesAndPermissions
         );
     }
 
-    public function assignRole(Role $role): static
+    public function assignRole(EloquentRole $role): static
     {
         $this->ensureGuardMatches($role->guard_name);
         $this->roles()->syncWithoutDetaching([$role->getKey()]);
@@ -45,9 +47,8 @@ trait HasRolesAndPermissions
         return $this;
     }
 
-    public function givePermissionTo(Permission $permission): static
+    public function givePermissionTo(EloquentPermission $permission): static
     {
-        $this->ensureGuardMatches($permission->guard_name);
         $this->permissions()->syncWithoutDetaching([$permission->getKey()]);
         $this->unsetRelation('permissions');
 
@@ -68,7 +69,6 @@ trait HasRolesAndPermissions
 
         $hasDirectPermission = $this->permissions()
             ->where('name', $permissionName)
-            ->where('guard_name', $guardName)
             ->exists();
 
         if ($hasDirectPermission) {
@@ -77,10 +77,8 @@ trait HasRolesAndPermissions
 
         return $this->roles()
             ->where('guard_name', $guardName)
-            ->whereHas('permissions', static function ($query) use ($permissionName, $guardName): void {
-                $query
-                    ->where('permissions.name', $permissionName)
-                    ->where('permissions.guard_name', $guardName);
+            ->whereHas('permissions', static function ($query) use ($permissionName): void {
+                $query->where('permissions.name', $permissionName);
             })
             ->exists();
     }
@@ -88,7 +86,7 @@ trait HasRolesAndPermissions
     private function ensureGuardMatches(string $guardName): void
     {
         if ($guardName !== $this->authorizationGuard()->value) {
-            throw new InvalidArgumentException('Role or permission guard does not match the model guard.');
+            throw new InvalidArgumentException('Role guard does not match the model guard.');
         }
     }
 }
