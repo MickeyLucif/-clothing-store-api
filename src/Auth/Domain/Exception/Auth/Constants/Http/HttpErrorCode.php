@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Constants\Http;
+namespace Clothing\Auth\Domain\Exception\Auth\Constants\Http;
 
 final class HttpErrorCode
 {
@@ -28,5 +28,7 @@ final class HttpErrorCode
 
     public const SERVER_ERROR = 'SERVER_ERROR';
 
-    private function __construct() {}
+    private function __construct()
+    {
+    }
 }
