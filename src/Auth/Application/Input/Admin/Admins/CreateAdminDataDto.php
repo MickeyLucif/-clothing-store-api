@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\DTO\Customer\Auth;
+namespace Clothing\Auth\Application\Input\Admin\Admins;
 
 use Spatie\LaravelData\Dto;
 
-class RegisterDataDto extends Dto
+class CreateAdminDataDto extends Dto
 {
     public string $name;
 

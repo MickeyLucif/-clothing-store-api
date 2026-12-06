@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\DTO\Admin\Auth;
+namespace Clothing\Auth\Application\Input\Customer\Auth;
 
 use Spatie\LaravelData\Dto;
 
