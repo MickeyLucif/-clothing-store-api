@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\Admin;
-use App\Models\User;
+use Clothing\Auth\Infrastructure\Persistense\Model\EloquentAdmin;
+use Clothing\Auth\Infrastructure\Persistense\Model\EloquentUser;
 
 return [
 
@@ -40,11 +40,11 @@ return [
 
     'guards' => [
         'api' => [
-            'driver' => 'jwt',
+            'driver' => 'passport',
             'provider' => 'users',
         ],
         'admin' => [
-            'driver' => 'jwt',
+            'driver' => 'passport',
             'provider' => 'admins',
         ],
     ],
@@ -69,11 +69,11 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', User::class),
+            'model' => env('AUTH_MODEL', EloquentUser::class),
         ],
         'admins' => [
             'driver' => 'eloquent',
-            'model' => Admin::class,
+            'model' => EloquentAdmin::class,
         ],
 
         // 'users' => [
