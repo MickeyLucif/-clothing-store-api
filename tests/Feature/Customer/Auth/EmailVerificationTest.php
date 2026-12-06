@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Customer\Auth;
 
-use App\Constants\Auth\AuthErrorCode;
-use App\Models\User;
+use Clothing\Auth\Domain\Entity\User;
+use Clothing\Auth\Domain\Exception\Auth\AuthErrorCode;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;

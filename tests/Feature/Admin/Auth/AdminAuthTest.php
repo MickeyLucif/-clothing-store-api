@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Admin\Auth;
 
-use App\Constants\Auth\AuthErrorCode;
-use App\Constants\Http\HttpErrorCode;
-use App\Models\Admin;
+use Clothing\Auth\Domain\Entity\Admin;
+use Clothing\Auth\Domain\Exception\Auth\AuthErrorCode;
+use Clothing\Auth\Infrastructure\Persistense\Model\EloquentUser;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\RateLimiter;
 use Tests\TestCase;
@@ -76,21 +76,12 @@ class AdminAuthTest extends TestCase
             ->assertJsonPath('message', 'Successfully logged out.');
     }
 
-    public function test_refreshing_issues_a_working_token_and_retires_the_old_one(): void
+    public function test_a_logged_out_token_is_rejected(): void
     {
         $token = $this->adminToken();
 
-        $refreshed = (string) $this->withToken($token)
-            ->postJson(route('admin.auth.refresh'))
-            ->assertOk()
-            ->assertJsonStructure(['accessToken', 'tokenType', 'expiresIn'])
-            ->json('accessToken');
-        $this->forgetGuards();
-
-        $this->assertNotSame($token, $refreshed);
-
-        $this->withToken($refreshed)
-            ->getJson(route('admin.auth.admin'))
+        $this->withToken($token)
+            ->postJson(route('admin.auth.logout'))
             ->assertOk();
         $this->forgetGuards();
 
@@ -99,57 +90,22 @@ class AdminAuthTest extends TestCase
             ->assertUnauthorized();
     }
 
-    public function test_an_expired_token_can_still_be_refreshed(): void
+    public function test_an_expired_token_is_rejected(): void
     {
         $token = $this->adminToken();
-        $this->travel(200)->minutes();
+        $this->travel((int) config('passport.personal_access_token_ttl') + 1)->minutes();
 
         $this->withToken($token)
             ->getJson(route('admin.auth.admin'))
             ->assertUnauthorized();
-        $this->forgetGuards();
-
-        $refreshed = (string) $this->withToken($token)
-            ->postJson(route('admin.auth.refresh'))
-            ->assertOk()
-            ->json('accessToken');
-        $this->forgetGuards();
-
-        $this->withToken($refreshed)
-            ->getJson(route('admin.auth.admin'))
-            ->assertOk();
     }
 
-    public function test_a_token_past_the_refresh_window_cannot_be_refreshed(): void
+    public function test_a_customer_token_is_rejected_by_the_admin_guard_even_when_ids_match(): void
     {
-        $token = $this->adminToken();
-        $this->travel((int) config('jwt.refresh_ttl') + 60)->minutes();
+        $customer = EloquentUser::factory()->create();
+        Admin::factory()->create(['id' => $customer->id]);
 
-        $this->withToken($token)
-            ->postJson(route('admin.auth.refresh'))
-            ->assertUnauthorized()
-            ->assertJsonPath('domainError', HttpErrorCode::TOKEN_EXPIRED);
-    }
-
-    public function test_refreshing_without_a_token_is_rejected(): void
-    {
-        $this->postJson(route('admin.auth.refresh'))
-            ->assertUnauthorized()
-            ->assertJsonPath('domainError', HttpErrorCode::TOKEN_INVALID);
-    }
-
-    public function test_a_refreshed_customer_token_is_still_rejected_by_the_admin_guard(): void
-    {
-        Admin::factory()->create();
-        $customerToken = $this->customerToken();
-
-        $refreshed = (string) $this->withToken($customerToken)
-            ->postJson(route('customer.auth.refresh'))
-            ->assertOk()
-            ->json('accessToken');
-        $this->forgetGuards();
-
-        $this->withToken($refreshed)
+        $this->withToken($this->customerToken($customer))
             ->getJson(route('admin.auth.admin'))
             ->assertUnauthorized();
     }

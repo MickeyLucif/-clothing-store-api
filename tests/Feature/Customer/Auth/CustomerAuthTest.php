@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Customer\Auth;
 
-use App\Constants\Auth\AuthErrorCode;
-use App\Enum\Guard;
-use App\Enum\Role as RoleEnum;
-use App\Models\User;
+use Clothing\Auth\Domain\Entity\User;
+use Clothing\Auth\Domain\Enum\Guard;
+use Clothing\Auth\Domain\Enum\Role as RoleEnum;
+use Clothing\Auth\Domain\Exception\Auth\AuthErrorCode;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
