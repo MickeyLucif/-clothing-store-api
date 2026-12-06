@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Database\Factories;
+namespace Clothing\Auth\Infrastructure\Database\Factories;
 
-use App\Models\Admin;
+use Clothing\Auth\Infrastructure\Persistense\Model\EloquentAdmin;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
- * @extends Factory<Admin>
+ * @extends Factory<EloquentAdmin>
  */
 class AdminFactory extends Factory
 {
-    protected $model = Admin::class;
+    protected $model = EloquentAdmin::class;
 
     protected static ?string $password;
 

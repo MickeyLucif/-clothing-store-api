@@ -1,17 +1,19 @@
 <?php
 
-namespace Database\Factories;
+namespace Clothing\Auth\Infrastructure\Database\Factories;
 
-use App\Models\User;
+use Clothing\Auth\Infrastructure\Persistense\Model\EloquentUser;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
- * @extends Factory<User>
+ * @extends Factory<EloquentUser>
  */
 class UserFactory extends Factory
 {
+    protected $model = EloquentUser::class;
+
     protected static ?string $password;
 
     /**
