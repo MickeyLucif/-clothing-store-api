@@ -2,13 +2,19 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Requests\Customer\Auth;
+namespace Clothing\Auth\Infrastructure\Request\Customer\Auth;
 
-use App\DTO\Customer\Auth\RegisterDataDto;
-use App\Http\Requests\BaseFormRequest;
+use Clothing\Auth\Application\Input\Customer\Auth\RegisterDataDto;
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\FormRequest;
 
-class RegisterRequest extends BaseFormRequest
+class RegisterRequest extends FormRequest
 {
+    public function authorize(): bool
+    {
+        return true;
+    }
+
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
      */

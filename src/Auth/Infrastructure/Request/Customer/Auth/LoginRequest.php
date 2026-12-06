@@ -2,16 +2,18 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Requests\Customer\Auth;
+namespace Clothing\Auth\Infrastructure\Request\Customer\Auth;
 
-use App\DTO\Customer\Auth\LoginDataDto;
-use App\Enum\Guard;
-use App\Http\Requests\BaseFormRequest;
-use App\Http\Requests\Concerns\HasLoginThrottleKey;
+use Clothing\Auth\Application\Input\Customer\Auth\LoginDataDto;
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\FormRequest;
 
-class LoginRequest extends BaseFormRequest
+class LoginRequest extends FormRequest
 {
-    use HasLoginThrottleKey;
+    public function authorize(): bool
+    {
+        return true;
+    }
 
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
@@ -22,11 +24,6 @@ class LoginRequest extends BaseFormRequest
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
         ];
-    }
-
-    protected function throttleGuard(): Guard
-    {
-        return Guard::API;
     }
 
     public function toDto(): LoginDataDto
