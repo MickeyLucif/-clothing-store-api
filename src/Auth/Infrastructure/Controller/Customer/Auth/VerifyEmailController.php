@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers\Customer\Auth;
+namespace Clothing\Auth\Infrastructure\Controller\Customer\Auth;
 
-use App\Actions\Customer\Auth\VerifyEmailAction;
-use App\Exceptions\Auth\InvalidEmailVerificationException;
-use App\Exceptions\Auth\UserNotFoundException;
 use App\Http\Controllers\Controller;
-use App\Http\Resources\MessageResource;
+use Clothing\Auth\Application\Action\Customer\Auth\VerifyEmailAction;
+use Clothing\Auth\Application\Input\Customer\Auth\VerifyEmailDataDto;
+use Clothing\Auth\Domain\Exception\Auth\InvalidEmailVerificationException;
+use Clothing\Auth\Domain\Exception\Auth\UserNotFoundException;
+use Clothing\Shared\Infrastructure\Resource\MessageResource;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -20,7 +21,12 @@ class VerifyEmailController extends Controller
      */
     public function __invoke(int $id, string $hash, VerifyEmailAction $action): JsonResponse
     {
-        $verified = $action($id, $hash);
+        $context = VerifyEmailDataDto::from([
+            'userId' => $id,
+            'hash' => $hash,
+        ]);
+
+        $verified = $action($context);
 
         return new JsonResponse(
             data: MessageResource::make(

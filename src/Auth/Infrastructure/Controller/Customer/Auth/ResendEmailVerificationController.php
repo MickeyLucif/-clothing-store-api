@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers\Customer\Auth;
+namespace Clothing\Auth\Infrastructure\Controller\Customer\Auth;
 
-use App\Actions\Customer\Auth\ResendEmailVerificationAction;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Customer\Auth\ResendEmailVerificationRequest;
-use App\Http\Resources\MessageResource;
+use Clothing\Auth\Application\Action\Customer\Auth\ResendEmailVerificationAction;
+use Clothing\Auth\Infrastructure\Request\Customer\Auth\ResendEmailVerificationRequest;
+use Clothing\Shared\Infrastructure\Resource\MessageResource;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -17,7 +17,9 @@ class ResendEmailVerificationController extends Controller
         ResendEmailVerificationRequest $request,
         ResendEmailVerificationAction $action,
     ): JsonResponse {
-        $action($request->email());
+        $context = $request->toDto();
+
+        $action($context);
 
         return new JsonResponse(
             data: MessageResource::make(
