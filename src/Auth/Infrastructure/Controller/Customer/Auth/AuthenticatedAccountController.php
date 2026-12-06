@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers\Customer\Auth;
+namespace Clothing\Auth\Infrastructure\Controller\Customer\Auth;
 
-use App\Actions\Customer\Auth\GetAuthenticatedAccountAction;
-use App\Exceptions\Auth\UnauthenticatedException;
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Customer\UserResource;
+use Clothing\Auth\Application\Action\Customer\Auth\GetAuthenticatedAccountAction;
+use Clothing\Auth\Domain\Exception\Auth\UnauthenticatedException;
+use Clothing\Auth\Infrastructure\Resource\Customer\UserResource;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 

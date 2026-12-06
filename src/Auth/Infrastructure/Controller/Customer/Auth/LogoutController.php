@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers\Customer\Auth;
+namespace Clothing\Auth\Infrastructure\Controller\Customer\Auth;
 
-use App\Actions\Customer\Auth\LogoutAction;
 use App\Http\Controllers\Controller;
-use App\Http\Resources\MessageResource;
+use Clothing\Auth\Application\Action\Customer\Auth\LogoutAction;
+use Clothing\Shared\Infrastructure\Resource\MessageResource;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
