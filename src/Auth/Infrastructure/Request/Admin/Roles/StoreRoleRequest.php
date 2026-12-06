@@ -2,17 +2,21 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Requests\Admin\Roles;
+namespace Clothing\Auth\Infrastructure\Request\Admin\Roles;
 
-use App\DTO\Admin\Roles\CreateRoleDataDto;
-use App\Enum\Guard;
-use App\Http\Requests\BaseFormRequest;
+use Clothing\Auth\Application\Input\Admin\Roles\CreateRoleDataDto;
+use Clothing\Auth\Domain\Enum\Guard;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Database\Query\Builder;
+use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class StoreRoleRequest extends BaseFormRequest
+class StoreRoleRequest extends FormRequest
 {
+    public function authorize(): bool
+    {
+        return true;
+    }
+
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
      */
@@ -21,11 +25,7 @@ class StoreRoleRequest extends BaseFormRequest
         return [
             'name' => [
                 'required', 'string', 'max:255',
-                Rule::unique('roles', 'name')->where(
-                    fn (Builder $query): Builder => $query->where(
-                        'guard_name', $this->string('guard')->toString(),
-                    ),
-                ),
+                Rule::unique('roles', 'name'),
             ],
             'guard' => ['required', Rule::enum(Guard::class)],
         ];

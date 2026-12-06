@@ -2,17 +2,18 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Requests\Admin\Auth;
+namespace Clothing\Auth\Infrastructure\Request\Admin\Auth;
 
-use App\DTO\Admin\Auth\LoginDataDto;
-use App\Enum\Guard;
-use App\Http\Requests\BaseFormRequest;
-use App\Http\Requests\Concerns\HasLoginThrottleKey;
+use Clothing\Auth\Application\Input\Admin\Auth\LoginDataDto;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\FormRequest;
 
-class LoginRequest extends BaseFormRequest
+class LoginRequest extends FormRequest
 {
-    use HasLoginThrottleKey;
+    public function authorize(): bool
+    {
+        return true;
+    }
 
     /**
      * Get the validation rules that apply to the request.
@@ -25,11 +26,6 @@ class LoginRequest extends BaseFormRequest
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
         ];
-    }
-
-    protected function throttleGuard(): Guard
-    {
-        return Guard::ADMIN;
     }
 
     public function toDto(): LoginDataDto
