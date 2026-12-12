@@ -38,10 +38,11 @@ class UpdateRoleRequest extends FormRequest
     {
         return UpdateRoleDataDto::from([
             'name' => (string) $this->validated('name'),
-            'guard' => Guard::from((string) $this->validated('guard')),
+            // `guard` is optional: when it is not sent, the role keeps its current guard.
+            'guard' => $this->has('guard') ? Guard::from((string) $this->validated('guard')) : $role->guard(),
             'permissions' => (array) $this->validated('permissions'),
             'role' => $role,
-            'admin' => $admin,
+            'user' => $admin,
         ]);
     }
 }

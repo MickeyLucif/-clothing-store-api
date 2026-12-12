@@ -40,8 +40,17 @@ final readonly class UpdateRoleAction
         }
 
         $role->syncPermissions($permissions);
-        $role->rename($context->name);
-        $role->changeGuard($context->guard);
+
+        // A system role cannot be renamed or re-guarded by anyone, so only
+        // call these when the value really changes: a request that keeps the
+        // same name and guard can still update a system role's permissions.
+        if (trim($context->name) !== $role->name()) {
+            $role->rename($context->name);
+        }
+
+        if ($context->guard !== $role->guard()) {
+            $role->changeGuard($context->guard);
+        }
 
         return $this->roles->save($role);
     }
