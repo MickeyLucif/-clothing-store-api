@@ -80,7 +80,7 @@ final class AuthServiceProvider extends ServiceProvider
 
     private function loadRoutes(): void
     {
-        Route::prefix('api/v1')->group(function (): void {
+        Route::prefix('api/v1')->middleware('api')->group(function (): void {
             Route::prefix('admin')
                 ->name('admin.')
                 ->group(function (): void {
