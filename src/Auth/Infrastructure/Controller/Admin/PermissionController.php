@@ -5,30 +5,25 @@ declare(strict_types=1);
 namespace Clothing\Auth\Infrastructure\Controller\Admin;
 
 use App\Http\Controllers\Controller;
-use Clothing\Auth\Infrastructure\Persistense\Model\EloquentPermission;
-use Clothing\Auth\Infrastructure\Persistense\Model\EloquentRole;
+use Clothing\Auth\Application\Action\Admin\Roles\GetRolePermissionsAction;
+use Clothing\Auth\Domain\Exception\Role\RoleNotFoundException;
 use Clothing\Auth\Infrastructure\Service\PermissionService;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class PermissionController extends Controller
 {
-    /** @return array<string, array<int, string>> */
-    public function index(Request $request, PermissionService $permissionService): array
+    /**
+     * @return array{available: array<string, array<int, string>>, granted: array<string, array<int, string>>}
+     *
+     * @throws RoleNotFoundException
+     */
+    public function index(Request $request, PermissionService $permissionService, GetRolePermissionsAction $action): array
     {
-        $role = $request->input('role', 'admin');
+        $permission = $action($request->input('role', 'admin'));
 
-        $selectedRole = EloquentRole::query()
-            ->where('slug', $role)
-            ->with('permissions')
-            ->first();
-
-        if (! $selectedRole) {
-            throw new NotFoundHttpException();
-        }
-
-        return $permissionService->mapper(
-            $selectedRole->permissions->map(fn (EloquentPermission $permission): string => $permission->name)->all(),
-        );
+        return [
+            'available' => $permissionService->mapper($permission['available']),
+            'granted' => $permissionService->mapper($permission['granted']),
+        ];
     }
 }
