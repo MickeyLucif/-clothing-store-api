@@ -43,6 +43,15 @@ final class RoleRepository implements RoleRepositoryInterface
         return $model !== null ? $this->mapper->toDomain($model) : null;
     }
 
+    public function findBySlug(string $slug): ?Role
+    {
+        $model = EloquentRole::query()
+            ->where('slug', trim($slug))
+            ->first();
+
+        return $model !== null ? $this->mapper->toDomain($model) : null;
+    }
+
     public function findOrCreate(string $name, Guard $guard, bool $isSystem = false): Role
     {
         return $this->findByName($name)

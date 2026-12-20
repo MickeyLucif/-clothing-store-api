@@ -16,6 +16,8 @@ interface RoleRepositoryInterface
      */
     public function findByName(string $name): ?Role;
 
+    public function findBySlug(string $slug): ?Role;
+
     /**
      * Returns the role with this name whatever its guard; the guard and the
      * system flag are only used when the role has to be created.
