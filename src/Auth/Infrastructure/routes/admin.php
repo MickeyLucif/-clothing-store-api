@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Clothing\Auth\Domain\Enum\Permission as PermissionEnum;
 use Clothing\Auth\Infrastructure\Controller\Admin\AuthController;
-use Clothing\Auth\Infrastructure\Controller\Admin\PermissionController;
 use Clothing\Auth\Infrastructure\Controller\Admin\RoleController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,6 +26,10 @@ Route::middleware('auth:admin')->group(function (): void {
                 ->middleware('can:'.PermissionEnum::VIEW_ROLES->value)
                 ->name('index');
 
+            Route::get('/{slug}', [RoleController::class, 'show'])
+                ->middleware('can:'.PermissionEnum::VIEW_ROLES->value)
+                ->name('show');
+
             Route::post('/', [RoleController::class, 'store'])
                 ->middleware('can:'.PermissionEnum::CREATE_ROLES->value)
                 ->name('store');
@@ -38,11 +41,5 @@ Route::middleware('auth:admin')->group(function (): void {
             Route::delete('/{role}', [RoleController::class, 'destroy'])
                 ->middleware('can:'.PermissionEnum::DELETE_ROLES->value)
                 ->name('destroy');
-        });
-
-    Route::prefix('roles/permissions')
-        ->name('roles.permissions.')
-        ->group(function (): void {
-            Route::get('/', [PermissionController::class, 'index']);
         });
 });
