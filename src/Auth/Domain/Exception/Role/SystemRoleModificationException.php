@@ -12,7 +12,8 @@ final class SystemRoleModificationException extends DomainException
     public function __construct()
     {
         parent::__construct(
-            errorMessage: "The role is a system role and cannot be renamed, re-guarded or deleted.",
+            errorMessage: 'System roles cannot be renamed, re-guarded or deleted, and only a super admin can change their permissions.',
+            statusCode: 403,
         );
     }
 
