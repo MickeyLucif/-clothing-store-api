@@ -96,6 +96,11 @@ final class Admin
         return $this->hasRole(DefaultAdminRoleName::SUPER_ADMIN->value);
     }
 
+    public function isAdmin(): bool
+    {
+        return $this->hasRole(DefaultAdminRoleName::ADMIN->value);
+    }
+
     /** @return array<int, string> */
     public function permissions(): array
     {
