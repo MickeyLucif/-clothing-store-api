@@ -7,6 +7,7 @@ namespace Clothing\Auth\Infrastructure\Controller\Admin;
 use App\Http\Controllers\Controller;
 use Clothing\Auth\Application\Action\Admin\Roles\CreateRoleAction;
 use Clothing\Auth\Application\Action\Admin\Roles\DeleteRoleAction;
+use Clothing\Auth\Application\Action\Admin\Roles\GetRolePermissionsAction;
 use Clothing\Auth\Application\Action\Admin\Roles\GetRolesAction;
 use Clothing\Auth\Application\Action\Admin\Roles\UpdateRoleAction;
 use Clothing\Auth\Domain\Exception\Role\InvalidRoleNameException;
@@ -27,14 +28,32 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RoleController extends Controller
 {
-    public function index(IndexRoleRequest $request, GetRolesAction $action, PermissionService $permissionService): JsonResponse
-    {
-        $context = $request->toDto();
+    public function index(
+        IndexRoleRequest $request,
+        GetRolesAction $action,
+        PermissionService $permissionService,
+        AdminMapper $adminMapper,
+        #[CurrentUser('admin')] EloquentAdmin $admin,
+    ): JsonResponse {
+        $admin = $adminMapper->toDomain($admin);
+
+        $context = $request->toDto($admin);
 
         $roles = $action($context);
 
         return new JsonResponse(
             data: RoleResource::collection($roles, $permissionService),
+            status: Response::HTTP_OK,
+        );
+    }
+
+    /**
+     * @throws RoleNotFoundException
+     */
+    public function show(string $slug, GetRolePermissionsAction $action, PermissionService $permissionService): JsonResponse
+    {
+        return new JsonResponse(
+            data: RoleResource::make($action($slug), $permissionService),
             status: Response::HTTP_OK,
         );
     }

@@ -6,11 +6,13 @@ namespace Clothing\Auth\Infrastructure\Persistense\Repository;
 
 use Clothing\Auth\Domain\Contracts\PermissionRepositoryInterface;
 use Clothing\Auth\Domain\Contracts\RoleRepositoryInterface;
+use Clothing\Auth\Domain\Entity\Admin;
 use Clothing\Auth\Domain\Entity\Permission;
 use Clothing\Auth\Domain\Entity\Role;
 use Clothing\Auth\Domain\Enum\Guard;
 use Clothing\Auth\Infrastructure\Persistense\Mapper\RoleMapper;
 use Clothing\Auth\Infrastructure\Persistense\Model\EloquentRole;
+use Clothing\Shared\Domain\Enum\DefaultAdminRoleName;
 
 final class RoleRepository implements RoleRepositoryInterface
 {
@@ -43,6 +45,15 @@ final class RoleRepository implements RoleRepositoryInterface
         return $model !== null ? $this->mapper->toDomain($model) : null;
     }
 
+    public function findBySlug(string $slug): ?Role
+    {
+        $model = EloquentRole::query()
+            ->where('slug', trim($slug))
+            ->first();
+
+        return $model !== null ? $this->mapper->toDomain($model) : null;
+    }
+
     public function findOrCreate(string $name, Guard $guard, bool $isSystem = false): Role
     {
         return $this->findByName($name)
@@ -60,8 +71,13 @@ final class RoleRepository implements RoleRepositoryInterface
         return $this->save($existing);
     }
 
-    public function allForGuard(?Guard $guard, ?string $search = null): array
+    public function allForGuard(?Guard $guard, ?string $search = null, ?Admin $user = null): array
     {
+        // Only a super admin and an admin manage roles
+        if ($user !== null && !$user->isSuperAdmin() && !$user->isAdmin()) {
+            return [];
+        }
+
         $query = EloquentRole::query()
             ->with('permissions')
             ->withCount('permissions')
@@ -73,6 +89,11 @@ final class RoleRepository implements RoleRepositoryInterface
 
         if ($search !== null && $search !== '') {
             $query->where('name', 'ILIKE', "%{$search}%");
+        }
+
+        // An admin sees every role except Super Admin; a super admin sees all
+        if ($user !== null && !$user->isSuperAdmin()) {
+            $query->where('name', '!=', DefaultAdminRoleName::SUPER_ADMIN->value);
         }
 
         return $query->get()

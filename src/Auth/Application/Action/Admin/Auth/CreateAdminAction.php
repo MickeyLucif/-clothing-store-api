@@ -13,8 +13,8 @@ use Clothing\Auth\Domain\Entity\Admin;
 use Clothing\Auth\Domain\Entity\Permission;
 use Clothing\Auth\Domain\Entity\Role;
 use Clothing\Auth\Domain\Enum\Guard;
-use Clothing\Auth\Domain\Enum\Role as RoleEnum;
 use Clothing\Auth\Domain\Exception\Permission\NoPermissionsAvailableException;
+use Clothing\Shared\Domain\Enum\DefaultAdminRoleName;
 use Throwable;
 
 final readonly class CreateAdminAction
@@ -38,7 +38,7 @@ final readonly class CreateAdminAction
         return $this->transactions->run(function () use ($context): Admin {
             $admin = $this->admins->save(Admin::create($context->name, $context->email, $context->password));
             $role = $this->grantAllAvailablePermissions(
-                $this->roles->findOrCreate(RoleEnum::ADMIN->value, self::GUARD, isSystem: true),
+                $this->roles->findOrCreate(DefaultAdminRoleName::SUPER_ADMIN->value, self::GUARD, isSystem: true),
             );
 
             return $this->admins->assignRole($admin, $role);

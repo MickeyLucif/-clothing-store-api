@@ -9,8 +9,8 @@ enum Permission: string
     /**
      * @see PermissionGroup::PRODUCTS_MANAGEMENT
      */
-    case VIEW_PRODUCTS = 'product.view_products';
-    case CREATE_PRODUCTS = 'product.create_products';
-    case UPDATE_PRODUCTS = 'product.update_products';
-    case DELETE_PRODUCTS = 'product.delete_products';
+    case VIEW_PRODUCTS = 'product.products_view';
+    case CREATE_PRODUCTS = 'product.products_create';
+    case UPDATE_PRODUCTS = 'product.products_update';
+    case DELETE_PRODUCTS = 'product.products_delete';
 }

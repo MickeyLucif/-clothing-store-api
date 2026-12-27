@@ -15,6 +15,7 @@ final class RoleResource
         public readonly string $name,
         public readonly string $slug,
         public readonly string $guard,
+        public readonly bool $isSystem,
         public readonly array $permissions
     ) {
     }
@@ -26,6 +27,7 @@ final class RoleResource
             name: $role->name(),
             slug: $role->slug(),
             guard: $role->guard()->value,
+            isSystem: $role->isSystem(),
             permissions: $permissionService->mapper($role->permissions())
         );
     }

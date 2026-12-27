@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Clothing\Users\Domain\Exception;
+
+enum ManagerErrorCode: string
+{
+    case INVALID_MANAGER_NAME = 'INVALID_MANAGER_NAME';
+
+    case MANAGER_EMAIL_ALREADY_TAKEN = 'MANAGER_EMAIL_ALREADY_TAKEN';
+
+    case MANAGER_NOT_FOUND = 'MANAGER_NOT_FOUND';
+
+    case MANAGER_ROLE_NOT_FOUND = 'MANAGER_ROLE_NOT_FOUND';
+
+    case SUPER_ADMIN_ACCOUNT_PROTECTED = 'SUPER_ADMIN_ACCOUNT_PROTECTED';
+
+    case OWN_ACCOUNT_MODIFICATION = 'OWN_ACCOUNT_MODIFICATION';
+}

@@ -14,6 +14,7 @@ use Clothing\Auth\Domain\Exception\Auth\UnauthenticatedException;
 use Clothing\Auth\Infrastructure\Request\Admin\Auth\LoginRequest;
 use Clothing\Auth\Infrastructure\Resource\Admin\AdminResource;
 use Clothing\Auth\Infrastructure\Resource\Customer\TokenResource;
+use Clothing\Auth\Infrastructure\Service\PermissionService;
 use Clothing\Shared\Infrastructure\Resource\MessageResource;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -49,10 +50,10 @@ class AuthController extends Controller
     /**
      * @throws UnauthenticatedException
      */
-    public function account(GetAuthenticatedAccountAction $action): JsonResponse
+    public function account(GetAuthenticatedAccountAction $action, PermissionService $service): JsonResponse
     {
         return new JsonResponse(
-            data: AdminResource::make($action()),
+            data: AdminResource::make($action(), $service),
             status: Response::HTTP_OK,
         );
     }
