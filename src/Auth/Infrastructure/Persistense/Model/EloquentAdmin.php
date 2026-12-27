@@ -22,8 +22,8 @@ use Laravel\Passport\HasApiTokens;
 #[UseFactory(AdminFactory::class)]
 final class EloquentAdmin extends Authenticatable implements OAuthenticatable
 {
-    /** @use HasFactory<AdminFactory> */
     use HasApiTokens;
+    /** @use HasFactory<AdminFactory> */
     use HasFactory;
     use HasRolesAndPermissions;
     protected $table = 'admins';

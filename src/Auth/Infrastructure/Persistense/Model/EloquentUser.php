@@ -25,8 +25,8 @@ use Laravel\Passport\HasApiTokens;
 #[UseFactory(UserFactory::class)]
 final class EloquentUser extends Authenticatable implements MustVerifyEmail, OAuthenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasApiTokens;
+    /** @use HasFactory<UserFactory> */
     use HasFactory;
     use HasRolesAndPermissions;
     use Notifiable;
