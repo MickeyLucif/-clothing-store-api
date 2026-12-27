@@ -28,9 +28,16 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RoleController extends Controller
 {
-    public function index(IndexRoleRequest $request, GetRolesAction $action, PermissionService $permissionService): JsonResponse
-    {
-        $context = $request->toDto();
+    public function index(
+        IndexRoleRequest $request,
+        GetRolesAction $action,
+        PermissionService $permissionService,
+        AdminMapper $adminMapper,
+        #[CurrentUser('admin')] EloquentAdmin $admin,
+    ): JsonResponse {
+        $admin = $adminMapper->toDomain($admin);
+
+        $context = $request->toDto($admin);
 
         $roles = $action($context);
 

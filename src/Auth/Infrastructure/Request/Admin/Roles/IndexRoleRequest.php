@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Clothing\Auth\Infrastructure\Request\Admin\Roles;
 
 use Clothing\Auth\Application\Input\Admin\Roles\GetRolesDataDto;
+use Clothing\Auth\Domain\Entity\Admin;
 use Clothing\Auth\Domain\Enum\Guard;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -27,11 +28,12 @@ class IndexRoleRequest extends FormRequest
         ];
     }
 
-    public function toDto(): GetRolesDataDto
+    public function toDto(Admin $admin): GetRolesDataDto
     {
         return GetRolesDataDto::from([
             'guard' => $this->guard(),
             'search' => $this->seacrhByName(),
+            'user' => $admin,
         ]);
     }
 
